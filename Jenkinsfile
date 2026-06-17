@@ -11,7 +11,7 @@ pipeline{
     stages{
         stage('Cloning into Jenkins-Master'){
             steps{
-                git branch: 'main', url: 'https://github.com/DattaRahegaonkar/FoodHub-Restaurant-Website.git'
+                git branch: 'main', url: 'https://github.com/DattaRahegaonkar/ShopEase-Website.git'
             }
         }
         stage('SSH into Target-Server and transfer files'){
@@ -29,9 +29,8 @@ pipeline{
                 sshagent([SSH_CREDENTIAL]) {
                     sh """
                         ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${SERVER_IP} '
-                        sudo rm -rf /var/www/html/* && 
-                        sudo mkdir -p /var/www/html/foodhub &&
-                        sudo cp -r /home/ubuntu/foodhub/* /var/www/html/foodhub/'
+                        sudo mkdir -p /var/www/html/shopease &&
+                        sudo cp -r /home/ubuntu/shopease/* /var/www/html/shopease/'
                     """
                 }
             }
